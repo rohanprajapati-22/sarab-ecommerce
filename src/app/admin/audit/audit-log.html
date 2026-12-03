@@ -1,0 +1,104 @@
+<div class="admin-card">
+  <div class="admin-card-head">
+    <div>
+      <h2 class="admin-card-title">Activity Log</h2>
+      <p class="admin-card-sub">Administrative actions recorded by the system</p>
+    </div>
+
+    @if (logs().length) {
+      <span class="admin-count-badge">{{ logs().length }} total</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="admin-empty">
+      <i class="fas fa-spinner fa-spin admin-empty-ico"></i>
+      <p>Loading activity...</p>
+    </div>
+  } @else if (error()) {
+    <div class="admin-empty">
+      <i class="fas fa-exclamation-triangle admin-empty-ico admin-empty-ico-error"></i>
+      <p>{{ error() }}</p>
+      <button class="admin-btn admin-btn-outline" (click)="load()">
+        <i class="fas fa-redo"></i> Retry
+      </button>
+    </div>
+  } @else if (!logs().length) {
+    <div class="admin-empty">
+      <i class="fas fa-history admin-empty-ico"></i>
+      <p>No activity has been recorded yet.</p>
+    </div>
+  } @else {
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Action</th>
+            <th>Entity</th>
+            <th>Performed By</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (log of paginatedLogs(); track log.id) {
+            <tr>
+              <td class="audit-time">
+                {{ log.createdAt | date: 'dd MMM yyyy, HH:mm' }}
+              </td>
+
+              <td>
+                <span class="audit-action" [class.audit-action-alert]="isAlert(log)">
+                  {{ actionLabel(log.action) }}
+                </span>
+              </td>
+
+              <td>
+                @if (log.entityId !== null) {
+                  {{ log.entityType }} #{{ log.entityId }}
+                } @else {
+                  {{ log.entityType }}
+                }
+              </td>
+
+              <td class="audit-actor">{{ log.performedBy || '—' }}</td>
+
+              <td class="audit-details">{{ log.details || '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <button
+            class="pagination-btn"
+            [disabled]="currentPage() === 1"
+            (click)="previousPage()"
+          >
+            <i class="fas fa-chevron-left"></i>
+          </button>
+
+          @for (page of pageNumbers(); track page) {
+            <button
+              class="pagination-btn"
+              [class.active]="currentPage() === page"
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+          }
+
+          <button
+            class="pagination-btn"
+            [disabled]="currentPage() === totalPages()"
+            (click)="nextPage()"
+          >
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

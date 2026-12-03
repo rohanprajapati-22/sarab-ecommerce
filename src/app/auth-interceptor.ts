@@ -32,6 +32,11 @@ function isAdminEndpoint(req: HttpRequest<unknown>): boolean {
     return true;
   }
 
+  // The activity log is admin-only.
+  if (url.includes('/api/AuditLog')) {
+    return true;
+  }
+
   if (url.startsWith('/api/Invoice') || url.includes('/api/Invoice')) {
     return true;
   }

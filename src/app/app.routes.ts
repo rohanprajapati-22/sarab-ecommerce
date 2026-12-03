@@ -10,6 +10,7 @@ import { OrderDetails } from './admin/orders/order-details';
 import { MenuManagement } from './admin/menu/menu-management';
 import { ContactsList } from './admin/contacts/contacts-list';
 import { ReservationsList } from './admin/reservations/reservations-list';
+import { AuditLog } from './admin/audit/audit-log';
 import { adminGuard } from './admin/admin.guard';
 import { OrderConfirmation } from './order-confirmation/order-confirmation';
 
@@ -30,6 +31,7 @@ export const routes: Routes = [
       { path: 'menu', component: MenuManagement },
       { path: 'contacts', component: ContactsList },
       { path: 'reservations', component: ReservationsList },
+      { path: 'audit', component: AuditLog },
     ],
   },
   { path: 'admin/login', component: AdminLogin },
