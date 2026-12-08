@@ -15,6 +15,7 @@ import { Blog } from '../blog/blog';
 import { Newsletter } from '../newsletter/newsletter';
 import { Contact } from '../contact/contact';
 import { Footer } from '../footer/footer';
+import { AiAssistant } from '../ai-assistant/ai-assistant';
 
 @Component({
   imports: [
@@ -34,6 +35,7 @@ import { Footer } from '../footer/footer';
     Newsletter,
     Contact,
     Footer,
+    AiAssistant,
   ],
   selector: 'app-home',
   styleUrl: './home.css',

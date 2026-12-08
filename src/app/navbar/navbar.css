@@ -5,3 +5,19 @@
 .nav-auth-btn.nav-admin-btn:hover {
   text-decoration: none;
 }
+
+#navAiBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  font-size: 1rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+#navAiBtn:hover {
+  background: rgba(232, 40, 26, 0.08);
+  color: var(--primary);
+}

@@ -35,6 +35,21 @@ export class Navbar implements OnInit, OnDestroy {
     this.ui.toggleSearch(true);
   }
 
+  goToAi(): void {
+    this.navOpen = false;
+    const scroll = () => {
+      const target = document.getElementById('ai-assistant');
+      if (target) window.scrollTo({ top: target.offsetTop - 78, behavior: 'smooth' });
+    };
+
+    if (this.router.url === '/') {
+      scroll();
+      return;
+    }
+
+    this.router.navigate(['/']).then(() => setTimeout(scroll, 350));
+  }
+
   goToLogin() {
     this.navOpen = false;
     this.router.navigate(['/login']);

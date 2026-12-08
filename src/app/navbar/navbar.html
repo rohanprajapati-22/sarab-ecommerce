@@ -44,6 +44,7 @@
          </ul>
          <div class="d-flex align-items-center gap-1">
             <button id="navSearchBtn" title="Search" (click)="openSearch()"><i class="fas fa-search"></i></button>
+            <button id="navAiBtn" title="Ask Sarab AI" (click)="goToAi()"><i class="fas fa-robot"></i></button>
               @if (auth.isAuthenticated()) {
                 @if (auth.isAdmin()) {
                    <a class="nav-auth-btn nav-admin-btn" routerLink="/admin" title="Admin Panel">

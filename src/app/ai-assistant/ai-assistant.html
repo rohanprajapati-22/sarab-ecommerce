@@ -1,0 +1,99 @@
+<section id="ai-assistant" aria-labelledby="ai-heading">
+   <div class="container">
+      <div class="text-center mb-4" data-aos="fade-up">
+         <span class="slbl">Ask Sarab AI</span>
+         <h2 class="stitle" id="ai-heading">Find Your <span>Perfect Dish</span></h2>
+         <div class="sline"></div>
+         <p class="ai-sub">Describe what you crave and our AI will pick dishes from the real menu.</p>
+      </div>
+
+      <div class="ai-panel" data-aos="fade-up">
+         <form class="ai-form" (submit)="$event.preventDefault(); ask()">
+            <i class="fas fa-robot ai-form-ico" aria-hidden="true"></i>
+            <input
+               type="text"
+               maxlength="400"
+               autocomplete="off"
+               placeholder="e.g. spicy chicken under 15, no beef"
+               aria-label="Describe what you are craving"
+               [value]="query()"
+               (input)="onInput($event)"
+               [attr.aria-busy]="loading()" />
+            <button type="submit" [disabled]="loading() || !query().trim()">
+               @if (loading()) {
+                  <i class="fas fa-spinner fa-spin"></i> Thinking...
+               } @else {
+                  <i class="fas fa-paper-plane"></i> Ask AI
+               }
+            </button>
+         </form>
+
+         <div class="ai-examples">
+            @for (example of examples; track example) {
+               <button type="button" class="ai-chip" (click)="useExample(example)" [disabled]="loading()">
+                  {{ example }}
+               </button>
+            }
+         </div>
+
+         @if (error()) {
+            <div class="ai-alert" role="alert">
+               <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+               <span>{{ error() }}</span>
+            </div>
+         }
+
+         @if (result(); as res) {
+            <div class="ai-results" aria-live="polite">
+               @if (res.usedFallback) {
+                  <p class="ai-note">
+                     <i class="fas fa-info-circle" aria-hidden="true"></i>
+                     The AI is resting, so these are popular picks.
+                  </p>
+               }
+
+               @if (res.reply) {
+                  <p class="ai-reply">{{ res.reply }}</p>
+               }
+
+               @if (res.recommendations.length === 0) {
+                  <div class="ai-empty">
+                     <i class="fas fa-utensils" aria-hidden="true"></i>
+                     <p>No dishes matched those filters. Try a different craving or browse the full menu.</p>
+                  </div>
+               } @else {
+                  <div class="ai-grid">
+                     @for (rec of res.recommendations; track rec.menuId) {
+                        <article class="ai-card">
+                           @if (itemFor(rec); as item) {
+                              <img class="ai-thumb" [src]="item.image" [alt]="item.title" />
+                           } @else {
+                              <div class="ai-thumb ai-thumb-empty"><i class="fas fa-utensils"></i></div>
+                           }
+                           <div class="ai-card-body">
+                              <span class="ai-card-cat">{{ categoryFor(rec) }}</span>
+                              <h3>{{ rec.title }}</h3>
+                              <p class="ai-reason">{{ rec.reason }}</p>
+                              <div class="ai-card-foot">
+                                 <span class="ai-price">{{ priceFor(rec) }}</span>
+                                 <div class="ai-actions">
+                                    <button type="button" class="ai-view" (click)="openItem(rec)">Details</button>
+                                    <button
+                                       type="button"
+                                       class="ai-add"
+                                       (click)="addToCart(rec)"
+                                       [disabled]="!itemFor(rec)">
+                                       <i class="fas fa-plus" aria-hidden="true"></i> Add
+                                    </button>
+                                 </div>
+                              </div>
+                           </div>
+                        </article>
+                     }
+                  </div>
+               }
+            </div>
+         }
+      </div>
+   </div>
+</section>
